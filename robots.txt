@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jicllab-official.co.kr/sitemap.xml
