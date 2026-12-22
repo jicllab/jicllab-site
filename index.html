@@ -17,6 +17,8 @@
 <meta name="theme-color" content="#2556D9">
 <meta name="google-site-verification" content="mvCieI7GYj8fITAIAIaxA6hNmpZGTfQMyGJpSjqwaRY">
 <meta name="naver-site-verification" content="0b86a1a91e04f6002c801f1caecbb8fae667e0b4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FRS6WKK0Z9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){function loc(){var h=location.hash.replace(/^#\/?/,'');return location.origin+'/'+h;}gtag('config','G-FRS6WKK0Z9',{page_location:loc()});var last=loc();window.addEventListener('hashchange',function(){var l=loc();if(l===last)return;last=l;gtag('event','page_view',{page_location:l,page_title:document.title});});})();</script>
 <meta name="description" content="지클랩 공식 홈페이지 | Clean Longer, Live Better. 주식회사 지클랩 에어컨·소파·매트리스·카페트 케어, 전국 지사 방문, 기업 제휴와 업체 · 기업 견적 문의.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -545,7 +547,7 @@ document.querySelectorAll('form button[type=button]').forEach(function(b){
    if(!j||!j.ok)throw 0;
    form.reset();form.querySelectorAll('select').forEach(function(s){s.dispatchEvent(new Event('change'))});
    var pv=ph&&$(ph.id.replace('-photos','-preview'));if(pv)pv.textContent='';
-   $('done-s2').textContent=sp.s2;$('done-help').style.display=sp.help?'':'none';window.openDone(b);
+   $('done-s2').textContent=sp.s2;$('done-help').style.display=sp.help?'':'none';if(window.gtag)gtag('event','generate_lead',{form_name:key});window.openDone(b);
   }).catch(function(){
    err.textContent='전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';err.hidden=false;
   }).then(function(){b.disabled=false;b.textContent=label;b.style.opacity=''});
