@@ -218,6 +218,24 @@ var CHECK={
  careers:function(){return need('job-sido','현 거주지를 선택해 주세요.')&&need('job-sigungu','현 거주지를 끝까지 선택해 주세요.')&&group('[name="job-exp"]','경력 여부를 선택해 주세요.')&&group('[name="job-type"]','문의 유형을 하나 이상 선택해 주세요.')}
 };
 var shrink=function(f){return new Promise(function(res){var i=new Image(),u=URL.createObjectURL(f);i.onload=function(){var s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res({name:f.name.replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.82).split(',')[1]})};i.onerror=function(){URL.revokeObjectURL(u);res(null)};i.src=u})};
+var fail=null,failBtn=null;
+var closeFail=function(){fail.hidden=true;document.body.style.overflow='';if(failBtn)failBtn.focus()};
+var openFail=function(b){
+ if(!fail){
+  fail=$('done').cloneNode(true);fail.id='fail';fail.setAttribute('role','alertdialog');fail.setAttribute('aria-labelledby','fail-t');fail.setAttribute('aria-describedby','fail-d');
+  var q=function(s){return fail.querySelector(s)},h=q('#done-t'),d=q('.dsub'),help=q('#done-help'),x=q('#done-close'),ic=q('.dbox>div');
+  ic.style.background='#D93025';ic.querySelector('path').setAttribute('d','M12 5v9M12 19v.01');
+  h.id='fail-t';h.textContent='전송에 실패했습니다';
+  d.id='fail-d';d.textContent='잠시 후 다시 시도하거나 지클랩 고객센터, 카카오톡 채널로 문의해 주세요.';
+  q('ol').remove();help.querySelector('p').remove();help.id='fail-help';help.style.display='';x.id='fail-close';
+  x.addEventListener('click',closeFail);
+  fail.addEventListener('click',function(e){if(e.target===fail)closeFail()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fail.hidden)closeFail()});
+  var st=document.createElement('style');st.textContent='@media(max-width:600px){#fail{padding:12px!important}#fail a,#fail .dbox>div p{font-size:14px!important}}';document.head.appendChild(st);
+  $('done').after(fail);
+ }
+ failBtn=b;fail.hidden=false;document.body.style.overflow='hidden';$('fail-t').focus();
+};
 document.querySelectorAll('form button[type=button]').forEach(function(b){
  var form=b.closest('form'),key=form.closest('section').id,sp=SPEC[key];if(!sp)return;
  var label=b.textContent,err=document.createElement('p');
@@ -236,6 +254,7 @@ document.querySelectorAll('form button[type=button]').forEach(function(b){
    var pv=ph&&$(ph.id.replace('-photos','-preview'));if(pv)pv.textContent='';
    $('done-s2').textContent=sp.s2;$('done-help').style.display=sp.help?'':'none';if(window.gtag)gtag('event','generate_lead',{form_name:key});window.openDone(b);
   }).catch(function(){
+   if(sp.help){openFail(b);return}
    err.textContent='전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';err.hidden=false;
   }).then(function(){b.disabled=false;b.textContent=label;b.style.opacity=''});
  });
